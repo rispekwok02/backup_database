@@ -1,0 +1,546 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Waktu pembuatan: 26 Nov 2026 pada 09.16
+-- Versi server: 10.4.32-MariaDB
+-- Versi PHP: 8.0.30
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `panasonic_dashboard`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `kompresi_production_planning`
+--
+
+CREATE TABLE `kompresi_production_planning` (
+  `produk` varchar(150) NOT NULL,
+  `minimum_qty` int(10) UNSIGNED NOT NULL DEFAULT 3000,
+  `high_qty` int(10) UNSIGNED NOT NULL DEFAULT 6000,
+  `target_qty` int(10) UNSIGNED NOT NULL DEFAULT 6000,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `kompresi_production_planning`
+--
+
+INSERT INTO `kompresi_production_planning` (`produk`, `minimum_qty`, `high_qty`, `target_qty`, `updated_at`) VALUES
+('177 COVER', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('221 BODY', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('6911C-BOX', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('BODY 032', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('BODY 207', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('BODY 208', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('BODY 256', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('BODY G06', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('BODY P27', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('BODY Q88', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('BODY T27', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('COVER 150', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('COVER 306', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('COVER N61', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('COVER S63', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('COVER S64', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('COVER W55', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('COVER Y12', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('Handle E26', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('INNER HANDLE 924', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('Release BUTTON 965', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('TOBIRA 088', 3000, 6000, 6000, '2026-10-26 01:25:11'),
+('TOBIRA 089', 3000, 6000, 6000, '2026-10-26 01:25:11');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `kompresi_transaksi`
+--
+
+CREATE TABLE `kompresi_transaksi` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `produk` varchar(150) NOT NULL,
+  `qty` int(10) UNSIGNED NOT NULL,
+  `status` varchar(20) NOT NULL DEFAULT 'SELESAI',
+  `pic` varchar(120) DEFAULT NULL,
+  `selesai_at` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `transfer_rfid_events`
+--
+
+CREATE TABLE `transfer_rfid_events` (
+  `event_uid` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `recorded_at` datetime NOT NULL,
+  `kind` varchar(16) NOT NULL,
+  `epc` varchar(64) NOT NULL,
+  `transaksi_id` bigint(20) UNSIGNED DEFAULT NULL,
+  `wip_transaksi_id` bigint(20) UNSIGNED DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `transfer_transactions`
+--
+
+CREATE TABLE `transfer_transactions` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `source_id` varchar(128) NOT NULL,
+  `area_code` varchar(20) NOT NULL DEFAULT 'TRANSFER',
+  `recorded_at` datetime NOT NULL,
+  `item_type` varchar(160) NOT NULL,
+  `quantity` decimal(14,3) NOT NULL DEFAULT 0.000,
+  `unit` varchar(20) NOT NULL DEFAULT 'PCS',
+  `pic` varchar(120) NOT NULL DEFAULT '',
+  `status` varchar(40) NOT NULL DEFAULT 'Completed',
+  `source_name` varchar(40) NOT NULL DEFAULT 'CSHARP_EXCEL',
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data untuk tabel `transfer_transactions`
+--
+
+INSERT INTO `transfer_transactions` (`id`, `source_id`, `area_code`, `recorded_at`, `item_type`, `quantity`, `unit`, `pic`, `status`, `source_name`, `created_at`, `updated_at`) VALUES
+(1, '8e97595093e54ac082b4f7f3b85e83c3', 'TRANSFER', '2026-11-05 10:34:43', 'BODY T27', 1200.000, 'PCS', 'RFID GATE', 'Completed', 'PANASONIC_TRANSFER_RFID', '2026-11-05 10:47:32', '2026-11-05 10:47:32'),
+(2, '0047dbedd54348c8a51f16688085432d', 'TRANSFER', '2026-11-05 10:34:43', 'COVER 150', 140000.000, 'PCS', 'RFID GATE', 'Completed', 'PANASONIC_TRANSFER_RFID', '2026-11-05 10:47:32', '2026-11-05 10:47:32'),
+(3, '2fbe5857c0274279b32089924ffa2c23', 'TRANSFER', '2026-11-05 10:34:43', 'Release BUTTON 965', 12000.000, 'PCS', 'RFID GATE', 'Completed', 'PANASONIC_TRANSFER_RFID', '2026-11-05 10:47:32', '2026-11-05 10:47:32'),
+(4, '67bac2a1d3d94b1f9352e63d523187b2', 'TRANSFER', '2026-11-05 10:34:48', 'Release BUTTON 965', 100.000, 'PCS', 'RFID GATE', 'Completed', 'PANASONIC_TRANSFER_RFID', '2026-11-05 10:47:32', '2026-11-05 10:47:32'),
+(5, 'ccf5b31fc3f74af7b4bf87cfaf8119ee', 'TRANSFER', '2026-11-05 14:28:39', 'BODY T27', 1200.000, 'PCS', 'RFID GATE', 'Completed', 'PANASONIC_TRANSFER_RFID', '2026-11-05 14:30:40', '2026-11-05 14:30:40'),
+(6, 'd96464f8f0d1418f99dd16468f0a5f01', 'TRANSFER', '2026-11-05 14:28:39', 'COVER 150', 140000.000, 'PCS', 'RFID GATE', 'Completed', 'PANASONIC_TRANSFER_RFID', '2026-11-05 14:30:40', '2026-11-05 14:30:40'),
+(7, 'd6f0c3c22c284b1cafcc876bf5ad38bd', 'TRANSFER', '2026-11-05 14:28:39', 'BODY 032', 15000.000, 'PCS', 'RFID GATE', 'Completed', 'PANASONIC_TRANSFER_RFID', '2026-11-05 14:30:40', '2026-11-05 14:30:40'),
+(8, 'e9d7d51e38f74b6095afa7cac814dad1', 'TRANSFER', '2026-11-23 10:33:01', 'COVER W55', 100000.000, 'PCS', 'RFID GATE', 'Completed', 'PANASONIC_TRANSFER_RFID', '2026-11-23 10:33:02', '2026-11-23 10:33:02'),
+(9, 'b3c2e9c8e13b431faf75327a4f5f0089', 'TRANSFER', '2026-11-23 10:33:01', 'COVER N61', 600000.000, 'PCS', 'RFID GATE', 'Completed', 'PANASONIC_TRANSFER_RFID', '2026-11-23 10:33:02', '2026-11-23 10:33:02'),
+(10, '519553f37d7640a3ad8632ce8b9a46ae', 'TRANSFER', '2026-11-23 10:33:01', 'BODY P27', 2000.000, 'PCS', 'RFID GATE', 'Completed', 'PANASONIC_TRANSFER_RFID', '2026-11-23 10:33:02', '2026-11-23 10:33:02'),
+(11, 'f524d382d8a24f9a8fb43dbea767b7fc', 'TRANSFER', '2026-11-23 10:33:01', 'COVER W55', 1000.000, 'PCS', 'RFID GATE', 'Completed', 'PANASONIC_TRANSFER_RFID', '2026-11-23 10:33:02', '2026-11-23 10:33:02'),
+(12, '92adf15f786944019bfeaced3e71df55', 'TRANSFER', '2026-11-23 10:33:01', 'TOBIRA 089', 15000.000, 'PCS', 'RFID GATE', 'Completed', 'PANASONIC_TRANSFER_RFID', '2026-11-23 10:33:02', '2026-11-23 10:33:02');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `urea_events`
+--
+
+CREATE TABLE `urea_events` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `event_uid` char(32) NOT NULL,
+  `recorded_at` datetime NOT NULL,
+  `kind` varchar(10) NOT NULL,
+  `epc` varchar(64) NOT NULL,
+  `item_type` varchar(80) NOT NULL DEFAULT '',
+  `entry_date` date DEFAULT NULL,
+  `cancelled` tinyint(1) NOT NULL DEFAULT 0,
+  `source_name` varchar(60) NOT NULL DEFAULT 'RFID Gate',
+  `received_at` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `urea_events`
+--
+
+INSERT INTO `urea_events` (`id`, `event_uid`, `recorded_at`, `kind`, `epc`, `item_type`, `entry_date`, `cancelled`, `source_name`, `received_at`) VALUES
+(1848, 'b4ccff35c7f5434fa65ac134a27d6eb5', '2026-11-13 08:38:02', 'REGISTER', 'E2806995000040146D770E13', 'Recycle Ivory', '2026-11-13', 0, 'RFID Gate', '2026-11-13 15:46:24'),
+(1849, '4f3331f29d8a4f32927375881f3e91fa', '2026-11-13 08:38:02', 'REGISTER', 'E2806995000040146D772613', 'Recycle Ivory', '2026-11-13', 0, 'RFID Gate', '2026-11-13 15:46:24'),
+(1850, '327c2c470c7a4f2b99526e1be4e2ad88', '2026-11-13 08:38:02', 'REGISTER', 'E2806995000050146D771213', 'Recycle Ivory', '2026-11-13', 0, 'RFID Gate', '2026-11-13 15:46:24'),
+(1851, '074520a5f0c84fc88522fabe5fa6f2c7', '2026-11-13 08:38:02', 'REGISTER', 'E2806995000050146D770613', 'Recycle Ivory', '2026-11-13', 0, 'RFID Gate', '2026-11-13 15:46:24'),
+(1852, 'f3fb7e1662c1466b8bb1d77bf810c15a', '2026-11-13 08:38:02', 'REGISTER', 'E2806995000050146D772213', 'Recycle Ivory', '2026-11-13', 0, 'RFID Gate', '2026-11-13 15:46:24'),
+(1853, '90681e2d50fd4eb2a2e47a293bf682d5', '2026-11-13 08:38:02', 'REGISTER', 'E2806995000050146D770A13', 'Recycle Ivory', '2026-11-13', 0, 'RFID Gate', '2026-11-13 15:46:24'),
+(1854, 'dad6dc27ec3241108d4867c2c69653a8', '2026-11-13 08:39:23', 'OUT', 'E2806995000040146D770E13', 'Recycle Ivory', '2026-11-13', 0, 'RFID Gate', '2026-11-13 15:46:24'),
+(1855, 'b792218617574b45987911e29d5e2e42', '2026-11-13 08:39:23', 'OUT', 'E2806995000050146D771213', 'Recycle Ivory', '2026-11-13', 0, 'RFID Gate', '2026-11-13 15:46:24'),
+(1856, '5cfd19e746a04004b5c03f06d2eb43b0', '2026-11-13 08:39:23', 'OUT', 'E2806995000050146D770613', 'Recycle Ivory', '2026-11-13', 0, 'RFID Gate', '2026-11-13 15:46:24'),
+(1857, '11247eaf1825417aa7cdec2f8bcdb30c', '2026-11-13 08:39:23', 'OUT', 'E2806995000040146D772613', 'Recycle Ivory', '2026-11-13', 0, 'RFID Gate', '2026-11-13 15:46:24'),
+(1858, '5c8c8c6a909749c8af1696ae694e554d', '2026-11-13 08:39:23', 'OUT', 'E2806995000050146D772213', 'Recycle Ivory', '2026-11-13', 0, 'RFID Gate', '2026-11-13 15:46:24'),
+(1859, 'da57217c1fac47a9b719c4469e092ef3', '2026-11-13 08:39:27', 'OUT', 'E2806995000050146D770A13', 'Recycle Ivory', '2026-11-13', 0, 'RFID Gate', '2026-11-13 15:46:24'),
+(1866, 'c765812952964ab3be8907eec18e0291', '2026-11-23 10:03:36', 'REGISTER', 'E280CAF8668E6EECAC9D0009', 'CU9000A12GT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:03:36'),
+(1867, 'b2648425001d4a6bab6b13da21688c9b', '2026-11-23 10:03:36', 'REGISTER', 'E280986858F3BF5C03703D77', 'CU9000A12GT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:03:36'),
+(1868, '7b23e87fe4484e6c9819bf24174c214e', '2026-11-23 10:03:36', 'REGISTER', 'E2807E4592E38E5CB564D6FF', 'CU9000A12GT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:03:36'),
+(1869, '9767c7423d3343de8a913fd9f894e164', '2026-11-23 10:03:36', 'REGISTER', 'E280838B2FE01B273797E0F5', 'CU9000A12GT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:03:36'),
+(1870, 'c6c1dbdfcd1747e9baf51977e8b3bec6', '2026-11-23 10:03:36', 'REGISTER', 'E280C3E6618D81E541776E66', 'CU9000A12GT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:03:36'),
+(1871, '8063b0ad5c2e474a99839d2e07fa963d', '2026-11-23 10:05:25', 'OUT', 'E280838B2FE01B273797E0F5', 'CU9000A12GT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:05:25'),
+(1872, '718ba077a2404a0292def01d119ce2e7', '2026-11-23 10:05:25', 'OUT', 'E280986858F3BF5C03703D77', 'CU9000A12GT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:05:25'),
+(1873, '0c7e39b164784cc78cbf2f780c3414c8', '2026-11-23 10:05:25', 'OUT', 'E2807E4592E38E5CB564D6FF', 'CU9000A12GT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:05:25'),
+(1874, 'e52d6533cf0f4e9bbe8b920d80222d03', '2026-11-23 10:05:25', 'OUT', 'E280C3E6618D81E541776E66', 'CU9000A12GT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:05:25'),
+(1875, '8ebe0dcf09a448ca9be3e3c08080a112', '2026-11-23 10:05:25', 'OUT', 'E280CAF8668E6EECAC9D0009', 'CU9000A12GT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:05:25'),
+(1876, 'dd2eae89cef349d3a500a6a9053c00b6', '2026-11-23 10:06:02', 'REGISTER', 'E280405D5B5A155E9D5055D2', 'CU9724A10GYT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:06:02'),
+(1877, '1defbc7caab94443abd3b5c38e587259', '2026-11-23 10:06:02', 'REGISTER', 'E28002497EB24A8D142424C3', 'CU9724A10GYT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:06:02'),
+(1878, '5db50b7cc7e448cdb4e24c169a405ade', '2026-11-23 10:06:02', 'REGISTER', 'E280AD1E8D7CAA55E96E2030', 'CU9724A10GYT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:06:02'),
+(1879, 'c6600b537c5c455c9a5122ae30d08ad4', '2026-11-23 10:06:02', 'REGISTER', 'E28019D016B54AFA2E03E778', 'CU9724A10GYT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:06:02'),
+(1880, '768cc844895841098616569f259966b5', '2026-11-23 10:06:02', 'REGISTER', 'E2802CC5531C99BAFAB0B17F', 'CU9724A10GYT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:06:02'),
+(1881, '802a940440df426191c2bda42745d08e', '2026-11-23 10:06:05', 'OUT', 'E280AD1E8D7CAA55E96E2030', 'CU9724A10GYT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:06:08'),
+(1882, 'd412768fbdec48ae8b077ba65947dcf9', '2026-11-23 10:06:05', 'OUT', 'E28019D016B54AFA2E03E778', 'CU9724A10GYT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:06:08'),
+(1883, 'ac8051ca3a1c4fbfb1741dd9853ec0d3', '2026-11-23 10:06:05', 'OUT', 'E2802CC5531C99BAFAB0B17F', 'CU9724A10GYT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:06:08'),
+(1884, 'd0570b90e9a84dbd9fbff0012f836391', '2026-11-23 10:06:05', 'OUT', 'E28002497EB24A8D142424C3', 'CU9724A10GYT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:06:08'),
+(1885, '4bf61d9ca7d64b67aa7e442ae8f16d8c', '2026-11-23 10:06:05', 'OUT', 'E280405D5B5A155E9D5055D2', 'CU9724A10GYT', '2026-11-23', 0, 'RFID Gate', '2026-11-23 10:06:08'),
+(1886, 'eea1244b8a4f494786255d6806de7272', '2026-11-24 12:49:53', 'REGISTER', 'E280F62117D12615335B1032', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 12:49:53'),
+(1887, 'b4ec5e953be640a5bd9c4f464b136ebb', '2026-11-24 12:49:53', 'REGISTER', 'E280BF28DCF9A8A24A5D845D', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 12:49:53'),
+(1888, 'f4d30fdd08a748f18f137479c59a205d', '2026-11-24 12:49:53', 'REGISTER', 'E280FCE65A68E665D5052F79', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 12:49:53'),
+(1889, '2323503a8f824ecfad33ade0a2b40b34', '2026-11-24 12:49:53', 'REGISTER', 'E28064F020A295C25A685FC1', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 12:49:53'),
+(1890, '34a133c7a0a54544be1476d701408c78', '2026-11-24 12:49:53', 'REGISTER', 'E28045B22E71C36E3C1E194C', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 12:49:53'),
+(1891, 'd1b0acdb682d4fafaefb2c3c76cd023b', '2026-11-24 12:49:59', 'OUT', 'E280BF28DCF9A8A24A5D845D', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 12:50:00'),
+(1892, '9bf04e176123439098d6708036405b22', '2026-11-24 12:49:59', 'OUT', 'E280F62117D12615335B1032', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 12:50:00'),
+(1893, '8f07bf0013ea4e76a8bb59de86f77d3d', '2026-11-24 12:49:59', 'OUT', 'E28064F020A295C25A685FC1', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 12:50:00'),
+(1894, '2df66924b845414daf6bacfba207a44d', '2026-11-24 12:49:59', 'OUT', 'E28045B22E71C36E3C1E194C', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 12:50:00'),
+(1895, 'af0b690673904b299fa5b091485d9ff5', '2026-11-24 12:49:59', 'OUT', 'E280FCE65A68E665D5052F79', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 12:50:00'),
+(1896, '1ea75af3e4a24c679d495ef9f8fc4df9', '2026-11-24 13:31:10', 'REGISTER', 'E280B71CA262C4D81F014BB2', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:31:10'),
+(1897, '2661d123e2464a9b82a33a9d0e7a2b5a', '2026-11-24 13:31:10', 'REGISTER', 'E280D715126242BB3975F22D', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:31:10'),
+(1898, '39f3945656a94f5da3c7b986ff7d5260', '2026-11-24 13:31:10', 'REGISTER', 'E280890E97A5BF037C82444A', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:31:10'),
+(1899, '8569de160074469dba3ae3f7dcc0c1f7', '2026-11-24 13:31:10', 'REGISTER', 'E2809F3CC4DA7546496FC168', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:31:10'),
+(1900, '1c1ae027c1f14963803f1732586724dd', '2026-11-24 13:31:10', 'REGISTER', 'E28072D559C4EF017F2E4F11', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:31:10'),
+(1901, '84a6dea7fa8e432c9745fc8da46fe40e', '2026-11-24 13:50:18', 'OUT', 'E280890E97A5BF037C82444A', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:50:18'),
+(1902, '35f73cc746c44c57abb5a3d93ce10f25', '2026-11-24 13:50:18', 'OUT', 'E2809F3CC4DA7546496FC168', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:50:18'),
+(1903, 'bad895c901cc4905bdd7fd310f3f8c3a', '2026-11-24 13:50:18', 'OUT', 'E280B71CA262C4D81F014BB2', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:50:18'),
+(1904, '249621fd901a4784a8a68c6ce831b2b6', '2026-11-24 13:50:18', 'OUT', 'E28072D559C4EF017F2E4F11', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:50:18'),
+(1905, '43647450096a49f1981ea9cdc8f63196', '2026-11-24 13:50:18', 'OUT', 'E280D715126242BB3975F22D', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:50:18'),
+(1906, '54cf382b07464c14b31dcb295d880365', '2026-11-24 13:54:35', 'REGISTER', 'E280393ACC81D322243AD8C8', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:54:35'),
+(1907, '43a92dafadf44251866448cb09b57e17', '2026-11-24 13:54:35', 'REGISTER', 'E280F2C15B701A2DD500D889', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:54:35'),
+(1908, 'b208944b4a3f4a20aadf176196ccf35d', '2026-11-24 13:54:35', 'REGISTER', 'E2800386CBBEEC63BDC9563F', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:54:35'),
+(1909, '7b3c291c264a4bb988655095bfad50a3', '2026-11-24 13:54:35', 'REGISTER', 'E2804D57687804106716415D', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:54:35'),
+(1910, '3032f3fc259a4606b345fc48fde86f1c', '2026-11-24 13:54:35', 'REGISTER', 'E280DAD89C60B0C4300C1F9E', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:54:35'),
+(1911, '2a87682a111a4ec5a052c508f938e40b', '2026-11-24 13:54:44', 'OUT', 'E2800386CBBEEC63BDC9563F', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:54:44'),
+(1912, '2c985bec68c74af48c5637ac4a5b26fa', '2026-11-24 13:54:44', 'OUT', 'E280393ACC81D322243AD8C8', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:54:44'),
+(1913, '7d8d5c625af84549a53c7381a375383b', '2026-11-24 13:54:44', 'OUT', 'E280F2C15B701A2DD500D889', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:54:44'),
+(1914, 'ce5fcea09a1f45fdae75364235727d82', '2026-11-24 13:54:44', 'OUT', 'E280DAD89C60B0C4300C1F9E', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:54:44'),
+(1915, 'e021e8a8a7c14463b30b2a3821009904', '2026-11-24 13:54:44', 'OUT', 'E2804D57687804106716415D', 'CU9000A12GT', '2026-11-24', 0, 'RFID Gate', '2026-11-24 13:54:44');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `wip_production_planning`
+--
+
+CREATE TABLE `wip_production_planning` (
+  `produk` varchar(120) NOT NULL,
+  `minimum_qty` int(10) UNSIGNED NOT NULL DEFAULT 3000,
+  `high_qty` int(10) UNSIGNED NOT NULL DEFAULT 6000,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data untuk tabel `wip_production_planning`
+--
+
+INSERT INTO `wip_production_planning` (`produk`, `minimum_qty`, `high_qty`, `updated_at`) VALUES
+('021 COVER Black', 3000, 6000, '2026-11-19 07:07:32'),
+('021 COVER White', 3000, 6000, '2026-11-19 07:23:41'),
+('022 COVER Black', 3000, 6000, '2026-11-19 07:23:41'),
+('022 COVER White', 3000, 6000, '2026-11-19 07:23:41'),
+('026 BODY Black', 3000, 6000, '2026-11-19 07:23:41'),
+('026 BODY White', 3000, 6000, '2026-11-19 07:23:41'),
+('177 COVER', 3000, 6000, '2026-10-27 06:44:43'),
+('177 COVER Black', 3000, 6000, '2026-11-19 07:23:41'),
+('177 COVER White', 3000, 6000, '2026-11-19 07:23:41'),
+('221 BODY', 3000, 6000, '2026-10-27 06:44:43'),
+('221 BODY Black', 3000, 6000, '2026-11-19 07:23:41'),
+('221 BODY White', 3000, 6000, '2026-11-19 07:23:41'),
+('293 COVER', 3000, 6000, '2026-11-19 07:23:41'),
+('331 BODY', 3000, 6000, '2026-11-19 07:23:41'),
+('362 Switch Body', 3000, 6000, '2026-11-19 07:23:41'),
+('363 Switch Body', 3000, 6000, '2026-11-19 07:23:41'),
+('621 Body', 3000, 6000, '2026-11-19 07:23:41'),
+('6911C-BOX', 3000, 6000, '2026-10-27 06:44:43'),
+('6911C-BOX- 2', 3000, 6000, '2026-11-19 07:23:41'),
+('994 BUTTON', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 032', 3000, 6000, '2026-10-27 06:44:43'),
+('BODY 035', 3000, 6000, '2026-11-19 07:23:41'),
+('Body 175 Gray', 3000, 6000, '2026-11-19 07:23:41'),
+('Body 175 White', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 184 Black', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 184 Gray', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 184 White', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 185 Black', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 185 Gray', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 185 White', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 207', 3000, 6000, '2026-10-27 06:44:43'),
+('BODY 207 - 1', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 207 - 2', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 207 - 3', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 207 - 4', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 208', 3000, 6000, '2026-10-27 06:44:43'),
+('BODY 256', 3000, 6000, '2026-10-27 06:44:43'),
+('BODY 256 Black', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 256 Ivory', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 290', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 290 Gray', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 296BL', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 296W', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 298', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 306 ABOX', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY 306 ABOX White', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY G06', 3000, 6000, '2026-10-27 06:44:43'),
+('BODY G06-2', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY G07', 3000, 6000, '2026-11-19 07:23:41'),
+('Body P08 Black', 3000, 6000, '2026-11-19 07:23:41'),
+('Body P08 White', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY P10 -  3', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY P27', 3000, 6000, '2026-10-27 06:44:43'),
+('BODY P27 - 3', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY P27 - 4', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY P27 - 5', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY P27 - 6', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY P27 - 7', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY Q88', 3000, 6000, '2026-10-27 06:44:43'),
+('BODY Q88 - 1', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY Q88 - 3', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY R74', 3000, 6000, '2026-11-19 07:23:41'),
+('BODY T27', 3000, 6000, '2026-10-27 06:44:43'),
+('CENTER MOVE 026 Black - 3', 3000, 6000, '2026-11-19 07:23:41'),
+('CENTER MOVE 026 Black - 4', 3000, 6000, '2026-11-19 07:23:41'),
+('CENTER MOVE 026 White - 3', 3000, 6000, '2026-11-19 07:23:41'),
+('CENTER MOVE 026 White - 4', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 140 gray', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 140 White', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 150', 3000, 6000, '2026-10-27 06:44:43'),
+('COVER 150 Black', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 150 Gray', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 150 White', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 151 Black', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 151 Gray', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 151 White', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 267', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 284', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 306', 3000, 6000, '2026-10-27 06:44:43'),
+('COVER 306 Black', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 306 Gray', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 306 Ivory', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 306 White', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 657 - 2', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 657 Gray', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 657 W White', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 973BL', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER 973W', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER N05 Gray', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER N61', 3000, 6000, '2026-10-27 06:44:43'),
+('COVER N61 - 2  White', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER N61 - 3 White', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER N61 - 5 White', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER N61 Gray', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER PLATE 097', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER PLATE 938', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER Q84 Black', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER Q84 White', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER S63', 3000, 6000, '2026-10-27 06:44:43'),
+('COVER S63 - 1', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER S63 - 3', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER S64', 3000, 6000, '2026-10-27 06:44:43'),
+('COVER W55', 3000, 6000, '2026-10-27 06:44:43'),
+('COVER W55 - 2', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER W55 - 3', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER W55 - 4', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER W55 - 6', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER Y03', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER Y07 Gray', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER Y07 White', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER Y12', 3000, 6000, '2026-10-27 06:44:43'),
+('COVER Y12 New White', 3000, 6000, '2026-11-19 07:23:41'),
+('COVER Y12 White', 3000, 6000, '2026-11-19 07:23:41'),
+('F41 Inner Handle', 3000, 6000, '2026-11-19 07:23:41'),
+('HANDLE 187', 3000, 6000, '2026-11-19 07:23:41'),
+('HANDLE 342', 3000, 6000, '2026-11-19 07:23:41'),
+('HANDLE 838', 3000, 6000, '2026-11-19 07:23:41'),
+('HANDLE 926', 3000, 6000, '2026-11-19 07:23:41'),
+('Handle E26', 3000, 6000, '2026-10-27 06:44:43'),
+('INNER HANDLE 924', 3000, 6000, '2026-10-27 06:44:43'),
+('INNER HANDLE 924 - 2', 3000, 6000, '2026-11-19 07:23:41'),
+('INNER HANDLE 924 - 5', 3000, 6000, '2026-11-19 07:23:41'),
+('INNER HANDLE 924 - 6', 3000, 6000, '2026-11-19 07:23:41'),
+('INNER HANDLE 924 - 7', 3000, 6000, '2026-11-19 07:23:41'),
+('INNER HANDLE F09', 3000, 6000, '2026-11-19 07:23:41'),
+('Release BUTTON 965', 3000, 6000, '2026-10-27 06:44:43'),
+('Release BUTTON 965- 3', 3000, 6000, '2026-11-19 07:23:41'),
+('Release BUTTON 965- 4', 3000, 6000, '2026-11-19 07:23:41'),
+('TOBIRA 088', 3000, 6000, '2026-10-27 06:44:43'),
+('TOBIRA 088 Ivory', 3000, 6000, '2026-11-19 07:23:41'),
+('TOBIRA 088 White', 3000, 6000, '2026-11-19 07:23:41'),
+('TOBIRA 089', 3000, 6000, '2026-10-27 06:44:43'),
+('TOBIRA 089 Ivory', 3000, 6000, '2026-11-19 07:23:41'),
+('TOBIRA 089 White', 3000, 6000, '2026-11-19 07:23:41');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `wip_rfid_events`
+--
+
+CREATE TABLE `wip_rfid_events` (
+  `event_uid` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `recorded_at` datetime NOT NULL,
+  `kind` varchar(16) NOT NULL,
+  `epc` varchar(64) NOT NULL,
+  `transaksi_id` bigint(20) UNSIGNED DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data untuk tabel `wip_rfid_events`
+--
+
+INSERT INTO `wip_rfid_events` (`event_uid`, `recorded_at`, `kind`, `epc`, `transaksi_id`) VALUES
+('3fcae27dc90b409e87b273fa7968d137', '2026-11-05 09:36:27', 'REGISTER', 'E2806995000050146D772213', 12),
+('421b73c5fc3749f6a1159c6df02622c6', '2026-11-05 09:38:05', 'REGISTER', 'E2806995000050146D770A13', 13),
+('4794df6e536e4afb98d0312b21b5c9fc', '2026-10-26 10:52:59', 'REGISTER', 'E2806995000050146D771213', 1),
+('56086ac8853340d791703cee83565ece', '2026-11-05 10:34:28', 'REGISTER', 'E2806995000040146D770E13', 17),
+('8db8adbded4645fd952187341bec751b', '2026-10-26 12:58:33', 'REGISTER', 'E2806995000050146D772213', 3),
+('9e85c006befc47499479ee5498f05f2d', '2026-11-23 10:20:20', 'REGISTER', 'E2802ABD0CDC23E90277F1FB', 19),
+('a290f3e73b5446f2b8ed0f9790bf291f', '2026-11-05 10:30:23', 'REGISTER', 'E2806995000050146D771213', 16),
+('b8ecaaf70c344b9d86c0d2f0562263ec', '2026-11-23 10:19:38', 'REGISTER', 'E2808AA92AFF34B6EE82F3C8', 18),
+('cd00cbc8e46244c9be7dde1806b09422', '2026-10-26 11:24:00', 'UNDO', 'E2806995000040146D771A13', 2),
+('d1172af3be0147e184f034c05589a53e', '2026-11-05 10:29:32', 'REGISTER', 'E2806995000040146D772613', 15),
+('db40782336fe47daaa572804f6b74a92', '2026-10-26 11:22:19', 'REGISTER', 'E2806995000040146D771A13', 2),
+('e9d74abb25834c2ca07476a2bb6e98e6', '2026-11-05 10:29:19', 'REGISTER', 'E2806995000050146D770613', 14);
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `wip_transaksi`
+--
+
+CREATE TABLE `wip_transaksi` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `produk` varchar(120) NOT NULL,
+  `qty` int(10) UNSIGNED NOT NULL,
+  `pic` varchar(120) NOT NULL DEFAULT 'SYSTEM',
+  `shift` tinyint(3) UNSIGNED NOT NULL DEFAULT 1,
+  `status` varchar(30) NOT NULL DEFAULT 'SIAP TRANSFER',
+  `sumber` varchar(80) NOT NULL DEFAULT 'C# WIP',
+  `detected_at` datetime NOT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `event_uid` varchar(64) DEFAULT NULL COMMENT 'Unique event ID generated by the C# app; repeated sends must use the same ID'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data untuk tabel `wip_transaksi`
+--
+
+INSERT INTO `wip_transaksi` (`id`, `produk`, `qty`, `pic`, `shift`, `status`, `sumber`, `detected_at`, `created_at`, `event_uid`) VALUES
+(1, 'BODY T27', 1500, 'RFID WIP', 1, 'SIAP TRANSFER', 'RFID WIP', '2026-10-26 10:52:59', '2026-10-26 04:22:09', NULL),
+(3, 'COVER 150', 500, 'RFID WIP', 1, 'SIAP TRANSFER', 'RFID WIP', '2026-10-26 12:58:33', '2026-10-26 05:58:34', NULL),
+(12, 'COVER S64', 1234, 'RFID WIP', 1, 'SIAP TRANSFER', 'RFID WIP', '2026-11-05 09:36:27', '2026-11-05 02:36:27', NULL),
+(13, 'BODY 208', 1234, 'RFID WIP', 1, 'SIAP TRANSFER', 'RFID WIP', '2026-11-05 09:38:05', '2026-11-05 02:38:05', NULL),
+(14, 'Release BUTTON 965', 12000, 'RFID WIP', 1, 'SIAP TRANSFER', 'RFID WIP', '2026-11-05 10:29:19', '2026-11-05 03:29:19', NULL),
+(15, 'COVER 150', 140000, 'RFID WIP', 1, 'SIAP TRANSFER', 'RFID WIP', '2026-11-05 10:29:32', '2026-11-05 03:29:32', NULL),
+(16, 'Release BUTTON 965', 100, 'RFID WIP', 1, 'SIAP TRANSFER', 'RFID WIP', '2026-11-05 10:30:23', '2026-11-05 03:30:23', NULL),
+(17, 'BODY T27', 1200, 'RFID WIP', 1, 'SIAP TRANSFER', 'RFID WIP', '2026-11-05 10:34:28', '2026-11-05 03:34:28', NULL),
+(18, 'COVER W55', 1000, 'RFID WIP', 1, 'SIAP TRANSFER', 'RFID WIP', '2026-11-23 10:19:38', '2026-11-23 03:19:38', NULL),
+(19, 'BODY P27', 2000, 'RFID WIP', 1, 'SIAP TRANSFER', 'RFID WIP', '2026-11-23 10:20:20', '2026-11-23 03:20:20', NULL);
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indeks untuk tabel `kompresi_production_planning`
+--
+ALTER TABLE `kompresi_production_planning`
+  ADD PRIMARY KEY (`produk`);
+
+--
+-- Indeks untuk tabel `kompresi_transaksi`
+--
+ALTER TABLE `kompresi_transaksi`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_kompresi_status_waktu` (`status`,`selesai_at`),
+  ADD KEY `idx_kompresi_produk_waktu` (`produk`,`selesai_at`),
+  ADD KEY `idx_kompresi_selesai_at` (`selesai_at`);
+
+--
+-- Indeks untuk tabel `transfer_rfid_events`
+--
+ALTER TABLE `transfer_rfid_events`
+  ADD PRIMARY KEY (`event_uid`),
+  ADD KEY `idx_transfer_rfid_epc_time` (`epc`,`recorded_at`),
+  ADD KEY `idx_transfer_rfid_transaction` (`transaksi_id`);
+
+--
+-- Indeks untuk tabel `transfer_transactions`
+--
+ALTER TABLE `transfer_transactions`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_transfer_source_id` (`source_id`),
+  ADD KEY `idx_transfer_area_date` (`area_code`,`recorded_at`),
+  ADD KEY `idx_transfer_item_type` (`item_type`),
+  ADD KEY `idx_transfer_pic` (`pic`),
+  ADD KEY `idx_transfer_status` (`status`);
+
+--
+-- Indeks untuk tabel `urea_events`
+--
+ALTER TABLE `urea_events`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_event_uid` (`event_uid`),
+  ADD KEY `ix_time` (`recorded_at`),
+  ADD KEY `ix_kind_time` (`kind`,`cancelled`,`recorded_at`),
+  ADD KEY `ix_epc` (`epc`,`recorded_at`);
+
+--
+-- Indeks untuk tabel `wip_production_planning`
+--
+ALTER TABLE `wip_production_planning`
+  ADD PRIMARY KEY (`produk`);
+
+--
+-- Indeks untuk tabel `wip_rfid_events`
+--
+ALTER TABLE `wip_rfid_events`
+  ADD PRIMARY KEY (`event_uid`),
+  ADD KEY `idx_wip_rfid_epc_time` (`epc`,`recorded_at`),
+  ADD KEY `idx_wip_rfid_transaksi` (`transaksi_id`);
+
+--
+-- Indeks untuk tabel `wip_transaksi`
+--
+ALTER TABLE `wip_transaksi`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `ux_wip_event_uid` (`event_uid`),
+  ADD KEY `idx_time` (`detected_at`),
+  ADD KEY `idx_product` (`produk`),
+  ADD KEY `idx_pic` (`pic`);
+
+--
+-- AUTO_INCREMENT untuk tabel yang dibuang
+--
+
+--
+-- AUTO_INCREMENT untuk tabel `kompresi_transaksi`
+--
+ALTER TABLE `kompresi_transaksi`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT untuk tabel `transfer_transactions`
+--
+ALTER TABLE `transfer_transactions`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT untuk tabel `urea_events`
+--
+ALTER TABLE `urea_events`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1916;
+
+--
+-- AUTO_INCREMENT untuk tabel `wip_transaksi`
+--
+ALTER TABLE `wip_transaksi`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
